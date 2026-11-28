@@ -131,7 +131,9 @@ under plain Node, with no Thunderbird needed — see [`test/matcher.test.js`](te
   senders, and folders without moving, tagging, or deleting a single email.
 - **Per-rule status at a glance**: each card displays when it last ran and how
   many messages matched (even when collapsed), plus an inline warning if the
-  last run had errors or needs an optional permission.
+  last run had errors. If a condition needs a permission that you haven't
+  allowed, the card says that the condition can't match and shows a button that
+  asks for the permission.
 - **Rule management at scale**: reorder rules top-to-bottom with **↑ / ↓**,
   clone rules in one click with **Duplicate**, filter large rule sets with the
   **Filter rules…** search bar, and tick **Stop running later rules on matched

@@ -1672,10 +1672,10 @@
     "message": "前回の実行でエラーが発生しました"
   },
   "meta_warnBookAccess": {
-    "message": "アドレス帳へのアクセスが必要です"
+    "message": "アドレス帳へのアクセスを許可するまで、アドレス帳の条件は一致しません"
   },
   "meta_warnDnsAccess": {
-    "message": "DNS サーバーへのアクセスが必要です"
+    "message": "DNS サーバーへのアクセスを許可するまで、DKIM と DMARC の条件は一致しません"
   },
   "test_close": {
     "message": "プレビューを閉じる"

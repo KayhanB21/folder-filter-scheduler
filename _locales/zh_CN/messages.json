@@ -1304,10 +1304,10 @@
     "message": "上次运行出现错误"
   },
   "meta_warnBookAccess": {
-    "message": "需要通讯录权限"
+    "message": "在允许访问通讯录之前，通讯录条件不会匹配"
   },
   "meta_warnDnsAccess": {
-    "message": "需要 DNS 服务器权限"
+    "message": "在允许访问 DNS 服务器之前，DKIM 和 DMARC 条件不会匹配"
   },
   "test_close": {
     "message": "关闭预览"

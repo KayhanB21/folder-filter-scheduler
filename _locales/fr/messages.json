@@ -1466,10 +1466,10 @@
     "message": "Dernière exécution avec erreurs"
   },
   "meta_warnBookAccess": {
-    "message": "Accès au carnet d’adresses requis"
+    "message": "Les conditions de carnet d’adresses ne correspondront pas tant que vous n’autorisez pas l’accès au carnet d’adresses"
   },
   "meta_warnDnsAccess": {
-    "message": "Accès au serveur DNS requis"
+    "message": "Les conditions DKIM et DMARC ne correspondront pas tant que vous n’autorisez pas l’accès au serveur DNS"
   },
   "test_close": {
     "message": "Fermer l’aperçu"

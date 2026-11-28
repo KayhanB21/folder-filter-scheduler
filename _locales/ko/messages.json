@@ -1304,10 +1304,10 @@
     "message": "마지막 실행에 오류 발생"
   },
   "meta_warnBookAccess": {
-    "message": "주소록 접근 권한 필요"
+    "message": "주소록 접근을 허용할 때까지 주소록 조건은 일치하지 않습니다"
   },
   "meta_warnDnsAccess": {
-    "message": "DNS 서버 접근 권한 필요"
+    "message": "DNS 서버 접근을 허용할 때까지 DKIM 및 DMARC 조건은 일치하지 않습니다"
   },
   "test_close": {
     "message": "미리보기 닫기"

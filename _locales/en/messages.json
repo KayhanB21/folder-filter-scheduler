@@ -1844,11 +1844,11 @@
     "description": "Warning badge on a rule card when the most recent run failed or skipped unreadable messages."
   },
   "meta_warnBookAccess": {
-    "message": "Address book access needed",
+    "message": "Address book conditions can't match until you allow address book access",
     "description": "Warning badge on a rule card when an address-book condition lacks permission."
   },
   "meta_warnDnsAccess": {
-    "message": "DNS server access needed",
+    "message": "DKIM and DMARC conditions can't match until you allow DNS server access",
     "description": "Warning badge on a rule card when an authentication condition lacks DNS host permission."
   },
   "test_close": {
