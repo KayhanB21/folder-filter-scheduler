@@ -1385,10 +1385,10 @@
     "message": "Letzter Lauf mit Fehlern"
   },
   "meta_warnBookAccess": {
-    "message": "Adressbuch-Zugriff erforderlich"
+    "message": "Adressbuch-Bedingungen treffen erst zu, wenn du den Adressbuch-Zugriff erlaubst"
   },
   "meta_warnDnsAccess": {
-    "message": "DNS-Server-Zugriff erforderlich"
+    "message": "DKIM- und DMARC-Bedingungen treffen erst zu, wenn du den Zugriff auf den DNS-Server erlaubst"
   },
   "test_close": {
     "message": "Vorschau schließen"

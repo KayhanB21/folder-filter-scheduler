@@ -1002,6 +1002,21 @@ function formatRelativeAge(timestamp) {
   return plural('meta_daysAgo', parts.value, parts.value);
 }
 
+/**
+ * The permissions a rule card's conditions need and don't have. A condition
+ * that lacks its permission never matches, so the card says so.
+ */
+function missingAccess(node) {
+  const conds = [...node.querySelectorAll('.condition')];
+  return {
+    book: !bookAccess && conds.some((c) => $('.cond-op', c).value === IN_ADDRESS_BOOK),
+    dns:
+      !dnsAccess &&
+      Boolean($('#adv-auth-own')?.checked) &&
+      conds.some((c) => $('.cond-field', c).value === AUTH_FIELD && $('.cond-auth', c).value !== 'spf'),
+  };
+}
+
 /** Update the quiet status line + warning indicator on one rule card. */
 function refreshRuleStatus(node) {
   const textEl = $('.rule-meta-text', node);
@@ -1029,17 +1044,12 @@ function refreshRuleStatus(node) {
   if (status?.error) {
     warnings.push(t('meta_warnErrors'));
   }
-  const conds = [...node.querySelectorAll('.condition')];
-  if (!bookAccess && conds.some((c) => $('.cond-op', c).value === IN_ADDRESS_BOOK)) {
-    warnings.push(t('meta_warnBookAccess'));
-  }
-  if (
-    !dnsAccess &&
-    $('#adv-auth-own')?.checked &&
-    conds.some((c) => $('.cond-field', c).value === AUTH_FIELD && $('.cond-auth', c).value !== 'spf')
-  ) {
-    warnings.push(t('meta_warnDnsAccess'));
-  }
+  const missing = missingAccess(node);
+  if (missing.book) warnings.push(t('meta_warnBookAccess'));
+  if (missing.dns) warnings.push(t('meta_warnDnsAccess'));
+  // The grant buttons sit on the status line, so a collapsed card offers them too.
+  $('.rule-meta-grant-book', node)?.classList.toggle('hidden', !missing.book);
+  $('.rule-meta-grant-dns', node)?.classList.toggle('hidden', !missing.dns);
   if (warnings.length > 0) {
     warnEl.textContent = `⚠ ${warnings.join(' · ')}`;
     warnEl.classList.remove('hidden');
@@ -1197,6 +1207,12 @@ async function testRuleCard(node) {
       notes.push(t('test_scanErrors'));
       hasWarn = true;
     }
+    // A condition without its permission never matches, so a count of 0 here
+    // says nothing about the messages.
+    const missing = missingAccess(node);
+    if (missing.book) notes.push(t('meta_warnBookAccess'));
+    if (missing.dns) notes.push(t('meta_warnDnsAccess'));
+    if (missing.book || missing.dns) hasWarn = true;
     if (res.matched === 0 && notes.length === 0) {
       notes.push(t('test_noMatches'));
     }
@@ -1275,6 +1291,8 @@ function renderRule(rule = {}, saved = false, insertAfter = null) {
   };
   for (const type of ['input', 'change', 'click']) node.addEventListener(type, markUnsaved);
   $('.test-rule', node).addEventListener('click', () => testRuleCard(node));
+  $('.rule-meta-grant-book', node).addEventListener('click', requestBookAccess);
+  $('.rule-meta-grant-dns', node).addEventListener('click', requestDnsAccess);
   $('.test-results-close', node).addEventListener('click', () => {
     $('.test-results', node).classList.add('hidden');
   });

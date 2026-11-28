@@ -13,7 +13,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   senders, folders, and dates.
 - **Last-run status on each rule card.** A card shows when the rule last ran
   and how many messages it matched, also when the card is collapsed. It shows a
-  warning if the last run had errors or needs an optional permission.
+  warning if the last run had errors. If a condition needs a permission that
+  you haven't allowed, the card says that the condition can't match and shows
+  a button that asks for the permission. **Test** shows the same warning next
+  to its count.
 - **Reorder, duplicate, and search rules.** **↑** and **↓** change the order
   that rules run in, **Duplicate** copies a rule, and **Filter rules…**
   searches a long list of rules.

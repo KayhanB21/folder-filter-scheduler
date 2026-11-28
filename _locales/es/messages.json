@@ -1385,10 +1385,10 @@
     "message": "La última ejecución tuvo errores"
   },
   "meta_warnBookAccess": {
-    "message": "Se necesita acceso a la libreta de direcciones"
+    "message": "Las condiciones de libreta de direcciones no coincidirán hasta que permitas el acceso a la libreta de direcciones"
   },
   "meta_warnDnsAccess": {
-    "message": "Se necesita acceso al servidor DNS"
+    "message": "Las condiciones DKIM y DMARC no coincidirán hasta que permitas el acceso al servidor DNS"
   },
   "test_close": {
     "message": "Cerrar vista previa"

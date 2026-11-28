@@ -124,6 +124,7 @@ button:disabled { opacity: 0.4; cursor: default; }
   color: var(--danger);
   font-weight: 500;
 }
+.rule-meta-grant { padding: 2px 8px; font-size: 12px; }
 
 .rule-filter { flex: 1 1 180px; max-width: 280px; min-width: 140px; }
 .rule-filter-count { font-size: 12px; opacity: 0.7; white-space: nowrap; }

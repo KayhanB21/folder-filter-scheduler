@@ -1385,10 +1385,10 @@
     "message": "Ultima esecuzione con errori"
   },
   "meta_warnBookAccess": {
-    "message": "Accesso alla rubrica richiesto"
+    "message": "Le condizioni sulla rubrica non corrisponderanno finché non consenti l’accesso alla rubrica"
   },
   "meta_warnDnsAccess": {
-    "message": "Accesso al server DNS richiesto"
+    "message": "Le condizioni DKIM e DMARC non corrisponderanno finché non consenti l’accesso al server DNS"
   },
   "test_close": {
     "message": "Chiudi anteprima"
